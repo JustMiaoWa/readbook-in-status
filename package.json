@@ -1,0 +1,90 @@
+{
+  "name": "readbook",
+  "displayName": "readbook",
+  "description": "",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.106.3"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "ReadBook",
+      "properties": {
+        "readbook.pageSize": {
+          "type": "number",
+          "default": 45,
+          "minimum": 1,
+          "maximum": 2000,
+          "description": "每页的字符数，用于状态栏分页显示。"
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "readbook",
+          "title": "ReadBook",
+          "icon": "resources/book.svg"
+        }
+      ]
+    },
+    "views": {
+      "readbook": [
+        {
+          "id": "readbook.readView",
+          "name": "阅读面板--作者哇子",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "readbook.pageUp",
+        "title": "ReadBook: 上一页"
+      },
+      {
+        "command": "readbook.pageDown",
+        "title": "ReadBook: 下一页"
+      },
+      {
+        "command": "readbook.toggleStatusBar",
+        "title": "ReadBook: 切换状态栏显示"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "readbook.pageUp",
+        "key": "ctrl+up",
+        "when": "editorTextFocus || focusedView == readbook.readView"
+      },
+      {
+        "command": "readbook.pageDown",
+        "key": "ctrl+down",
+        "when": "editorTextFocus || focusedView == readbook.readView"
+      },
+      {
+        "command": "readbook.toggleStatusBar",
+        "key": "ctrl+m",
+        "when": "editorTextFocus || focusedView == readbook.readView"
+      }
+    ]
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "pretest": "npm run lint",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.106.3",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "eslint": "^9.39.1",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
